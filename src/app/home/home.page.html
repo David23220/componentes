@@ -1,20 +1,37 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content>
+  <form [formGroup]="loginForm">
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+    <!-- CORREO -->
+    <ion-item>
+      <ion-label position="stacked">Correo electrónico</ion-label>
+      <ion-input type="email" formControlName="email"></ion-input>
+    </ion-item>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+    <!-- ERROR CORREO -->
+    <p class="error" *ngIf="emailField?.touched && emailField?.invalid">
+      * Ingresa un correo válido
+    </p>
+
+    <!-- CONTRASEÑA -->
+    <ion-item>
+      <ion-label position="stacked">Contraseña</ion-label>
+      <ion-input type="password" formControlName="password"></ion-input>
+    </ion-item>
+
+    <!-- ERROR CONTRASEÑA -->
+    <p class="error" *ngIf="passwordField?.touched && passwordField?.errors?.['minlength']">
+      * La contraseña debe tener al menos 6 caracteres
+    </p>
+
+    <ion-button expand="full" (click)="registrar()" [disabled]="loginForm.invalid">
+      Registrar
+    </ion-button>
+  </form>
+
+  <!-- RESULTADO BONITO -->
+  <div *ngIf="resultado" class="resultado-box">
+    <h3>Datos Registrados</h3>
+    <p><strong>Correo:</strong> {{ resultado.email }}</p>
+    <p><strong>Contraseña:</strong> {{ resultado.password }}</p>
   </div>
 </ion-content>
